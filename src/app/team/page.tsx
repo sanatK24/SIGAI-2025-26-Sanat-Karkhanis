@@ -138,9 +138,9 @@ export default function TeamPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-white text-black">
+    <main className="min-h-screen bg-black text-white">
       {/* Video Hero Section */}
-      <section className="relative h-screen w-full overflow-hidden">
+      <section className="relative h-[calc(100svh-var(--header-height))] min-h-[480px] w-full overflow-hidden">
         {/* Static Background Image (fallback for video modal) */}
         <img
           src="https://res.cloudinary.com/dkqlmsxtg/image/upload/v1768927071/Launch_kptqrt.webp"
@@ -151,11 +151,11 @@ export default function TeamPage() {
         {/* Overlay for readability */}
         <div className="absolute inset-0 bg-black/40" />
         {/* Content - bottom left overlay */}
-        <div className="absolute left-0 bottom-0 z-10 flex flex-col items-start px-8 pb-8 w-full max-w-full">
+        <div className="absolute left-0 bottom-0 z-10 flex flex-col items-start px-6 sm:px-8 pb-20 md:pb-8 w-full max-w-full">
           {/* <h1 className="text-white font-black uppercase tracking-tighter text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] xl:text-[12rem] mb-4 leading-none">
           </h1> */}
           <p className="text-white text-2xl md:text-4xl font-medium mb-6 max-w-xl">
-            Building the Future with AI at forefront
+            Building the Future with AI at Forefront
           </p>
           {/* <button
             className="flex items-center gap-2 bg-white/20 text-white px-6 py-3 rounded-full font-semibold backdrop-blur hover:bg-white/30 transition"

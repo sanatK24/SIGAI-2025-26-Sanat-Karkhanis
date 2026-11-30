@@ -61,8 +61,9 @@ export default function EventTemplate({ event }: EventTemplateProps) {
 
   // (fee computation useEffect moved to top-level hooks to avoid conditional hook calls)
 
+  // overflow-x-clip (not overflow-hidden) so the sticky back bar and sidebar still stick
   return (
-  <div className="relative min-h-screen bg-black overflow-hidden">
+  <div className="relative min-h-screen bg-black overflow-x-clip">
       {/* Animated Background */}
       <div className="fixed inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black">
@@ -75,7 +76,7 @@ export default function EventTemplate({ event }: EventTemplateProps) {
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px]" />
       </div>
 
-      <header className="sticky top-0 z-50 bg-black/40 backdrop-blur-xl border-b border-white/10">
+      <header className="sticky top-[var(--header-height)] z-50 bg-black/40 backdrop-blur-xl border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <Link href="/events" className="inline-flex items-center text-sm text-gray-400 hover:text-white transition-colors">
             <ArrowLeft className="h-4 w-4 mr-2" />
@@ -156,7 +157,7 @@ export default function EventTemplate({ event }: EventTemplateProps) {
                         )}
                         <div className="flex-1 flex flex-col gap-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2 mb-1">
-                            <span className="text-lg font-semibold text-white truncate max-w-[10ch]">{sub.title}</span>
+                            <span className="text-lg font-semibold text-white">{sub.title}</span>
                             <span className="text-xs font-medium text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded-full">{sub.subtitle}</span>
                           </div>
                           <div className="flex flex-wrap items-center gap-3 text-xs text-gray-300 mb-1">
@@ -165,7 +166,7 @@ export default function EventTemplate({ event }: EventTemplateProps) {
                           </div>
                           <div className="flex flex-wrap gap-2 mt-1">
                             {sub.link && (
-                              <Link href={sub.link} className="text-xs text-primary underline font-medium" target="_blank">Event Page</Link>
+                              <a href={sub.link} className="text-xs text-primary underline font-medium hover:text-blue-300 transition-colors" {...(sub.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Event Page</a>
                             )}
                             {/* Only show Registration Form if subevent is not past */}
                             {(() => {
@@ -193,7 +194,7 @@ export default function EventTemplate({ event }: EventTemplateProps) {
                               }
                               if (subDate && subDate < today) return null;
                               return (
-                                <Link href={sub.form_link} className="text-xs text-blue-400 underline font-medium" target="_blank">Registration Form</Link>
+                                <a href={sub.form_link} className="text-xs text-blue-400 underline font-medium hover:text-blue-300 transition-colors" target="_blank" rel="noopener noreferrer">Registration Form</a>
                               );
                             })()}
                           </div>
@@ -235,7 +236,7 @@ export default function EventTemplate({ event }: EventTemplateProps) {
             )}
           </div>
           <div className="lg:col-span-1">
-            <div className="sticky top-24 space-y-6">
+            <div className="lg:sticky lg:top-[calc(var(--header-height)+5rem)] space-y-6">
               {/* Event Details Summary - Always visible at top */}
               <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl p-5 space-y-3 text-sm shadow-xl">
                 <h3 className="text-base font-semibold text-white mb-3">Event Details</h3>
@@ -262,7 +263,7 @@ export default function EventTemplate({ event }: EventTemplateProps) {
                 </div>
                 {event.website_link && (
                   <div className="pt-3 border-t border-white/10">
-                    <a href={event.website_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm font-medium">
+                    <a href={event.website_link} {...(event.website_link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors text-sm font-medium">
                       {event.website_title ? `${event.website_title} - Check out here` : 'Check out here'}
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
@@ -299,8 +300,7 @@ export default function EventTemplate({ event }: EventTemplateProps) {
                 {!isPastEvent && !event.disableRegistration && event.registration_link && (
                   <a
                     href={event.registration_link}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(event.registration_link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="block w-full text-center bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-[1.02]"
                   >
                     Register Here
@@ -330,12 +330,12 @@ export default function EventTemplate({ event }: EventTemplateProps) {
                     </p>
                   </div>
                 )}
-        </div> {/* sticky top-24 space-y-6 */}
-      </div> {/* lg:col-span-1 */}
-    </div> {/* grid grid-cols-1 lg:grid-cols-3 gap-12 */}
-  </div> {/* relative z-10 max-w-7xl mx-auto px-6 py-12 */}
-</div> {/* main wrapper */}
-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 

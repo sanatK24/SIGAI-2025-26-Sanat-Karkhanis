@@ -5,25 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Brain } from "lucide-react";
 import { usePathname } from "next/navigation";
-
-const navItems = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Gallery", href: "/gallery" },
-  { name: "Team", href: "/team" },
-  { name: "Contact", href: "/contact" },
-  {
-    name: "Other ACM Chapters",
-    href: "#",
-    subItems: [
-      { name: "RAIT ACM Student Chapter", href: "https://rait.acm.org/" },
-      { name: "RAIT ACM - W Student Chapter", href: "https://rait-w.acm.org/" },
-    ],
-  },
-];
+import { navItems, NEURAL_NEXUS_HREF, normalizePath } from "./nav-config";
 
 const TabletNavbar: React.FC = () => {
-  const pathname = usePathname();
+  const pathname = normalizePath(usePathname() || "/");
   const [isCapsuleVisible, setIsCapsuleVisible] = useState(false);
   const [isScrolledDown, setIsScrolledDown] = useState(false);
   const lastScrollY = useRef(0);
@@ -42,7 +27,7 @@ const TabletNavbar: React.FC = () => {
       lastScrollY.current = currentScrollY;
       setIsScrolledDown(currentScrollY > 80);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -50,6 +35,7 @@ const TabletNavbar: React.FC = () => {
     <>
       {/* Main Tablet Header */}
       <header
+        id="site-header-tablet"
         className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ease-in-out ${
           isScrolledDown ? "py-2" : "py-3"
         } px-4 sm:px-6 md:px-8 ${
@@ -61,10 +47,10 @@ const TabletNavbar: React.FC = () => {
             isScrolledDown
               ? `mx-auto rounded-full bg-black border border-white/10 shadow-lg ${
                   isCapsuleVisible
-                    ? "max-w-6xl gap-6 py-4 px-8"
+                    ? "max-w-6xl gap-3 lg:gap-6 py-4 px-5 lg:px-8"
                     : "max-w-fit gap-6 py-3 px-6"
                 }`
-              : "w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24"
+              : "w-full px-0 lg:px-4 xl:px-12"
           }`}
         >
           <div className="flex items-center justify-between w-full max-w-[1400px] mx-auto">
@@ -85,7 +71,8 @@ const TabletNavbar: React.FC = () => {
                     }`}
                     priority
                   />
-                  <span className="text-white font-semibold text-sm md:text-base lg:text-lg transition-all duration-300 whitespace-nowrap">
+                  {/* The full name only fits next to the nav from xl up */}
+                  <span className="hidden xl:inline text-white font-semibold text-lg transition-all duration-300 whitespace-nowrap">
                     RAIT ACM SIGAI Student Chapter
                   </span>
                 </div>
@@ -96,9 +83,9 @@ const TabletNavbar: React.FC = () => {
               className={`flex items-center transition-all duration-300 ${
                 isScrolledDown
                   ? isCapsuleVisible
-                    ? "opacity-100 max-w-2xl gap-3"
+                    ? "opacity-100 max-w-2xl gap-1 lg:gap-3"
                     : "opacity-0 max-w-0 w-0 pointer-events-none overflow-hidden"
-                  : "opacity-100 gap-3"
+                  : "opacity-100 gap-1 lg:gap-3"
               }`}
             >
               {navItems.map((item) => {
@@ -106,12 +93,14 @@ const TabletNavbar: React.FC = () => {
                   return (
                     <div key={item.name} className="relative group">
                       <button
+                        type="button"
+                        aria-haspopup="true"
                         className="text-white/90 font-medium rounded-full transition-all duration-200 whitespace-nowrap text-sm px-2.5 py-1.25 hover:bg-white/10"
                       >
                         {item.name}
                       </button>
-                      <div className="absolute right-0 pt-2 z-50">
-                        <div className="bg-white/90 backdrop-blur-xl rounded-xl shadow-lg overflow-hidden min-w-[220px] transform origin-top transition-all duration-200 scale-95 opacity-0 group-hover:scale-100 group-hover:opacity-100">
+                      <div className="absolute right-0 pt-2 z-50 invisible group-hover:visible group-focus-within:visible">
+                        <div className="bg-white/90 backdrop-blur-xl rounded-xl shadow-lg overflow-hidden min-w-[220px] transform origin-top transition-all duration-200 scale-95 opacity-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100">
                           <div className="py-1">
                             {item.subItems.map((subItem) => (
                               <a
@@ -135,7 +124,9 @@ const TabletNavbar: React.FC = () => {
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="text-white/90 font-medium rounded-full transition-all duration-200 whitespace-nowrap text-sm px-2.5 py-1.25 hover:bg-white/10"
+                    className={`text-white/90 font-medium rounded-full transition-all duration-200 whitespace-nowrap text-sm px-2.5 py-1.25 hover:bg-white/10 ${
+                      pathname === item.href ? "bg-white/15 text-white" : ""
+                    }`}
                   >
                     {item.name}
                   </Link>
@@ -147,22 +138,20 @@ const TabletNavbar: React.FC = () => {
               {/* Neural Nexus CTA */}
               {isScrolledDown && !isCapsuleVisible ? (
                 <a
-                  href="https://rait-sigai.acm.org/neural-nexus/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={NEURAL_NEXUS_HREF}
                   className="flex items-center justify-center bg-gradient-to-br from-purple-600 to-indigo-600 text-white font-medium rounded-full p-2.5 transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 border border-purple-400/30 shadow-lg shadow-purple-500/20"
                   title="Neural Nexus"
+                  aria-label="Neural Nexus"
                 >
                   <Brain size={18} strokeWidth={2.5} />
                 </a>
               ) : (
                 <a
-                  href="https://rait-sigai.acm.org/neural-nexus/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 bg-gradient-to-br from-purple-600 to-indigo-600 text-white font-medium rounded-full pl-5 pr-2 py-2 text-base transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 border border-purple-400/30 shadow-lg shadow-purple-500/20"
+                  href={NEURAL_NEXUS_HREF}
+                  className="flex items-center gap-2.5 bg-gradient-to-br from-purple-600 to-indigo-600 text-white font-medium rounded-full pl-2 lg:pl-5 pr-2 py-2 text-base transition-all duration-300 hover:from-purple-500 hover:to-indigo-500 border border-purple-400/30 shadow-lg shadow-purple-500/20"
+                  aria-label="Neural Nexus"
                 >
-                  Neural Nexus
+                  <span className="hidden lg:inline">Neural Nexus</span>
                   <span className="bg-white/20 rounded-full p-1.5 flex items-center justify-center backdrop-blur-md">
                     <Brain size={16} strokeWidth={2.5} className="text-white" />
                   </span>
@@ -172,7 +161,7 @@ const TabletNavbar: React.FC = () => {
               {/* Events CTA */}
               <Link
                 href="/events"
-                className="flex items-center gap-2.5 bg-white/90 text-black font-medium rounded-full pl-6 pr-2 py-2 text-base transition-all duration-300 flex-shrink-0 hover:bg-white/100 backdrop-blur-xl border border-white/30 shadow-lg shadow-black/10 hover:shadow-black/20"
+                className="flex items-center gap-2.5 bg-white/90 text-black font-medium rounded-full pl-4 lg:pl-6 pr-2 py-2 text-base transition-all duration-300 flex-shrink-0 hover:bg-white/100 backdrop-blur-xl border border-white/30 shadow-lg shadow-black/10 hover:shadow-black/20"
               >
                 Events
                 <span className="bg-gradient-to-br from-blue-600 to-indigo-500 rounded-full p-1.5 flex items-center justify-center backdrop-blur-md">

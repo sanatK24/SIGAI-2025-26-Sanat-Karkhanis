@@ -4,7 +4,7 @@ import EventTemplate from '../../../components/EventTemplate';
 import type { Event } from '../../../types/event';
 
 const event: Event = {
-  "website_link": "https://rait-sigai.acm.org/home/relai-lectures/",
+  "website_link": "/relai-lectures/",
   "registration_fee_member": 0,
   "website_title": "RELAI Lecture Series",
   "registration_link": "#",

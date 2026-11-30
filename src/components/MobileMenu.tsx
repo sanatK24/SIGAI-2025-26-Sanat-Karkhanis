@@ -3,8 +3,9 @@
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { X, ArrowUpRight } from 'lucide-react';
+import { X, ArrowUpRight, Brain } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { NEURAL_NEXUS_HREF, normalizePath } from './nav-config';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -17,7 +18,7 @@ interface MobileMenuProps {
 }
 
 const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, navItems }) => {
-  const pathname = usePathname();
+  const pathname = normalizePath(usePathname() || '/');
   const menuRef = useRef<HTMLDivElement>(null);
 
   // Close menu when clicking outside
@@ -28,14 +29,20 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, navItems }) =>
       }
     };
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+
     if (isOpen) {
       document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
-      document.body.style.overflow = 'unset';
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
     };
   }, [isOpen, onClose]);
 
@@ -43,7 +50,10 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, navItems }) =>
 
   return (
     <div 
-      className="fixed inset-0 z-[9999] h-screen w-screen overflow-y-auto bg-transparent"
+      className="fixed inset-0 z-[9999] h-[100dvh] w-full overflow-y-auto bg-transparent animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site menu"
       style={{ WebkitOverflowScrolling: 'touch' }}
     >
       {/* Overlay */}
@@ -85,10 +95,8 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, navItems }) =>
         {/* Navigation items */}
         <nav className="p-6 space-y-2">
           {navItems.map((item, index) => {
-            const isActive = pathname === item.href || 
-                           (pathname === '/' && item.href === '/') ||
-                           (pathname.startsWith('/event') && item.href === '/events') ||
-                           (pathname === '/events' && item.href === '/events');
+            const isActive = pathname === item.href ||
+                           (pathname.startsWith('/event') && item.href === '/events');
             
             if (item.subItems) {
               return (
@@ -143,7 +151,15 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, navItems }) =>
         </nav>
         
         {/* Bottom CTA */}
-        <div className="sticky bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+        <div className="sticky bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent space-y-3">
+          <a
+            href={NEURAL_NEXUS_HREF}
+            className="w-full flex items-center justify-between px-6 py-4 bg-gradient-to-r from-purple-600/20 to-indigo-600/20 backdrop-blur-md rounded-xl border border-purple-400/30 hover:from-purple-600/30 hover:to-indigo-600/30 transition-colors duration-200"
+            onClick={onClose}
+          >
+            <span className="text-white font-medium">Neural Nexus</span>
+            <Brain className="h-5 w-5 text-purple-400" />
+          </a>
           <Link
             href="/events"
             className="w-full flex items-center justify-between px-6 py-4 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 hover:bg-white/20 transition-colors duration-200"
@@ -156,7 +172,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, navItems }) =>
         
         {/* Social links */}
         <div className="mt-8 pb-8 flex justify-center space-x-6">
-          <a href="https://www.instagram.com/rait_sigai/" target="_blank" rel="noopener noreferrer" className="group">
+          <a href="https://instagram.com/raitacm.sigai/" target="_blank" rel="noopener noreferrer" className="group" aria-label="Instagram">
             <span className="sr-only">Instagram</span>
             <div className="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center transition-all duration-300 group-hover:bg-black/60 group-hover:scale-110 group-hover:border-white/20 shadow-lg">
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="url(#mobile-instagram-gradient)">
@@ -171,7 +187,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, navItems }) =>
               </svg>
             </div>
           </a>
-          <a href="https://www.linkedin.com/company/rait-sigai/" target="_blank" rel="noopener noreferrer" className="group">
+          <a href="https://www.linkedin.com/company/rait-acm-sigai-chapter/posts/?feedView=all" target="_blank" rel="noopener noreferrer" className="group">
             <span className="sr-only">LinkedIn</span>
             <div className="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center transition-all duration-300 group-hover:bg-black/60 group-hover:scale-110 group-hover:border-white/20 shadow-lg">
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="#0A66C2">

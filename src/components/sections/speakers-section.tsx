@@ -502,8 +502,8 @@ const SpeakersSection = () => {
               The current leadership and core team driving the RAIT ACM SIGAI Student Chapter forward with innovation and dedication.
             </p>
           </div>
-          {/* Diamond layout for desktop/tablet */}
-          <div className="hidden md:flex flex-col items-center justify-center gap-0 mt-10">
+          {/* Diamond layout for desktop (three 368px cards per row need ~1200px) */}
+          <div className="hidden xl:flex flex-col items-center justify-center gap-0 mt-10">
             {/* Top row: 3 cards */}
             <div className="flex justify-center gap-10 mb-[-60px]">
               {[...leadership, ...coreTeam].slice(0, 3).map((member, idx) => (
@@ -518,10 +518,10 @@ const SpeakersSection = () => {
             </div>
           </div>
 
-          {/* Carousel for mobile - vertically stacked */}
-          <div className="md:hidden relative px-5" ref={carouselRef}>
+          {/* Carousel for mobile/tablet - stacked, two columns on large tablets */}
+          <div className="xl:hidden relative px-5" ref={carouselRef}>
             <div className="overflow-hidden" ref={emblaRef}>
-              <div className="flex flex-col gap-6 items-center">
+              <div className="flex flex-col gap-6 items-center lg:grid lg:grid-cols-2 lg:justify-items-center lg:gap-x-8">
                 {[...leadership, ...coreTeam].map((member, idx) => (
                   <CoreTeamCard 
                     key={member.name}

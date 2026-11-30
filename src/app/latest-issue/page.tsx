@@ -112,7 +112,8 @@ export default function MagazinePage() {
   }
 
   // Clamp to reasonable bounds while maintaining aspect ratio
-  const minWidth = 450; // Increased from 400
+  // On phones the floor can't exceed the screen, or the page gets cropped
+  const minWidth = isMobile ? Math.min(450, availableWidth) : 450;
   const maxWidth = 1800; // Increased from 1600
   const minHeight = minWidth / PDF_ASPECT_RATIO; // 637px (was 566px)
   const maxHeight = maxWidth / PDF_ASPECT_RATIO; // 2547px (was 2264px)
@@ -139,7 +140,7 @@ export default function MagazinePage() {
 
       {/* Loading State */}
       {loading && (
-        <div className="flex flex-col items-center justify-center h-screen relative z-10">
+        <div className="flex flex-col items-center justify-center h-[calc(100svh-var(--header-height))] relative z-10">
           <div className="relative">
             <Loader2 className="w-16 h-16 animate-spin text-white" />
           </div>
@@ -147,7 +148,7 @@ export default function MagazinePage() {
             Loading Magazine
           </div>
           <div className="text-gray-400 mt-2 text-lg font-medium">{progress}%</div>
-          <div className="w-80 h-2 bg-white/10 rounded-full mt-6 overflow-hidden border border-white/10">
+          <div className="w-72 sm:w-80 max-w-[80vw] h-2 bg-white/10 rounded-full mt-6 overflow-hidden border border-white/10">
             <div 
               className="h-full bg-white transition-all duration-300"
               style={{ width: `${progress}%` }}
@@ -159,7 +160,7 @@ export default function MagazinePage() {
 
       {/* Error State */}
       {error && (
-        <div className="flex flex-col items-center justify-center h-screen relative z-10">
+        <div className="flex flex-col items-center justify-center h-[calc(100svh-var(--header-height))] relative z-10 px-6 text-center">
           <div className="w-20 h-20 rounded-full bg-white/5 border-2 border-white/20 flex items-center justify-center mb-6">
             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white">
               <circle cx="12" cy="12" r="10"></circle>
@@ -179,7 +180,7 @@ export default function MagazinePage() {
 
       {/* 1:3 Panel Layout */}
       {!loading && !error && pages.length > 0 && (
-  <div className="flex flex-row w-full h-screen pt-[100px] pb-6 gap-6 px-6 relative z-10">
+  <div className="flex flex-row w-full h-[calc(100svh-var(--header-height))] pt-4 lg:pt-6 pb-24 lg:pb-6 gap-6 px-4 sm:px-6 relative z-10">
           {/* Left Panel: Magazine Card */}
           <div className="w-[320px] min-w-[320px] max-w-[320px] flex hidden lg:flex">
             <div className="group relative w-full h-full flex flex-col rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-500 hover:border-white/20 overflow-hidden">
@@ -268,9 +269,8 @@ export default function MagazinePage() {
       {/* Page Counter & Keyboard Hint */}
       {!loading && !error && pages.length > 0 && (
         <>
-          <div className="fixed left-1/2 -translate-x-1/2 z-50"
-            style={{ bottom: typeof window !== 'undefined' && window.innerWidth < 1024 ? '72px' : '24px' }}>
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-full px-20 py-3 flex items-center gap-4 shadow-2xl min-w-[270px] whitespace-nowrap">
+          <div className="fixed left-1/2 -translate-x-1/2 z-50 bottom-6">
+            <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-full px-8 sm:px-20 py-3 justify-center flex items-center gap-4 shadow-2xl min-w-[270px] whitespace-nowrap">
               <span className="text-sm font-semibold text-white">
                 {isMobile || currentPage === 0 
                   ? `Page ${currentPage + 1} of ${pages.length}`
@@ -288,8 +288,7 @@ export default function MagazinePage() {
             </div>
           </div>
           <div
-            className="fixed left-1/2 -translate-x-1/2 text-gray-400 text-xs z-40 bg-black/20 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/10"
-            style={{ bottom: typeof window !== 'undefined' && window.innerWidth < 1024 ? '112px' : '56px' }}
+            className="fixed left-1/2 -translate-x-1/2 bottom-[72px] text-gray-400 text-xs z-40 bg-black/20 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/10 whitespace-nowrap"
           >
             {isLoadingMore ? 'Loading more pages in background...' : 'Click on corners or drag to flip pages'}
           </div>

@@ -9,7 +9,6 @@ import AgendaSection from '@/components/sections/agenda-section';
 import FaqSection from '@/components/sections/faq-section';
 import HostsSection from '@/components/sections/hosts-section';
 // import RegistrationSection from '@/components/sections/registration-section';
-import FooterSection from '@/components/sections/footer-section';
 import FoundingCoreTestimonialsCarousel from '@/components/FoundingCoreTestimonialsCarousel';
 import InstagramFeedSection from '@/components/InstagramFeedSection';
 
@@ -49,10 +48,9 @@ export default function HomePage() {
       {/* Hosts section temporarily disabled
       <HostsSection />
       */}
-      {/* Registration section temporarily disabled 
+      {/* Registration section temporarily disabled
       <RegistrationSection />
       */}
-      <FooterSection />
     </main>
   );
 }

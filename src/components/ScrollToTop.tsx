@@ -6,13 +6,6 @@ import { ChevronUp } from 'lucide-react';
 export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
 
-  const toggleVisibility = () => {
-    if (window.scrollY > 300) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -22,21 +15,21 @@ export default function ScrollToTop() {
   };
 
   useEffect(() => {
-    window.addEventListener('scroll', toggleVisibility);
+    const toggleVisibility = () => setIsVisible(window.scrollY > 300);
+    toggleVisibility();
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
     return () => {
       window.removeEventListener('scroll', toggleVisibility);
     };
   }, []);
 
-  if (!isVisible) return null;
-
+  // Kept mounted so it can fade/scale in and out instead of popping
   return (
     <div
-      className="fixed right-8 z-50"
-      style={{
-        // On mobile, place above footer; on desktop, keep bottom-8
-        bottom: '72px', // Footer height + margin (adjust as needed)
-      }}
+      className={`fixed right-6 md:right-8 bottom-[88px] md:bottom-8 z-50 transition-all duration-300 ease-out ${
+        isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75 pointer-events-none'
+      }`}
+      aria-hidden={!isVisible}
     >
       <div className="relative flex flex-col items-center">
         <div className="relative flex items-center justify-center">
@@ -76,7 +69,8 @@ export default function ScrollToTop() {
           <button
             onClick={scrollToTop}
             aria-label="Scroll to top"
-            className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-md hover:shadow-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent relative z-10"
+            tabIndex={isVisible ? 0 : -1}
+            className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent relative z-10"
           >
             <ChevronUp className="w-6 h-6 text-black" />
           </button>

@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
-import Header from '../header';
 
 interface Event {
   relai?: boolean;
@@ -228,8 +227,6 @@ const HeroSection = () => {
         />
       </motion.div>
 
-<Header />
-
       {/* Hero content */}
       <div className="container relative z-10 flex flex-col items-center text-center pt-24 pb-32 px-6">
         {/* Main content */}
@@ -313,21 +310,21 @@ const HeroSection = () => {
         </div>
         <div className="flex flex-col items-center">
           <h3
-            className="text-2xl md:text-[32px] font-normal text-zinc-400"
+            className="text-2xl md:text-[32px] font-normal text-zinc-400 text-center"
             style={{ letterSpacing: '-0.01em', lineHeight: '1.4' }}
           >
             Building the Future with AI at Forefront
-            <div className="mt-4">
-              <Image
-                src="https://res.cloudinary.com/dkqlmsxtg/image/upload/v1768927077/sigai-logo-transparent_pe6wup.webp"
-                alt="SIGAI Logo"
-                width={200}
-                height={100}
-                className="mx-auto"
-                priority
-              />
-            </div>
           </h3>
+          <div className="mt-4">
+            <Image
+              src="https://res.cloudinary.com/dkqlmsxtg/image/upload/v1768927077/sigai-logo-transparent_pe6wup.webp"
+              alt="SIGAI Logo"
+              width={200}
+              height={100}
+              className="mx-auto"
+              priority
+            />
+          </div>
         </div>
       </div>
 

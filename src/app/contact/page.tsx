@@ -85,14 +85,14 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen bg-black text-white relative overflow-hidden select-none">
       {/* Animated Grid Background */}
-      <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:50px_50px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
       
       {/* Spotlight Effect */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-blue-500/20 rounded-full blur-[120px] -z-10 pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-purple-500/20 rounded-full blur-[120px] -z-10 pointer-events-none" />
 
       {/* Hero Section with Spotlight */}
-      <section className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-16 md:pt-24 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="mb-6">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs font-medium text-white/80 select-none">
@@ -209,6 +209,7 @@ export default function ContactPage() {
                     href="https://www.linkedin.com/company/rait-acm-sigai-chapter/posts/?feedView=all" 
                     target="_blank" 
                     rel="noopener noreferrer"
+                    aria-label="LinkedIn"
                     className="flex-1 p-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-xl transition-all duration-300 flex items-center justify-center group"
                   >
                     <svg className="h-6 w-6 text-white/60 group-hover:text-blue-400 transition-colors" fill="currentColor" viewBox="0 0 24 24">
@@ -219,6 +220,7 @@ export default function ContactPage() {
                     href="https://www.instagram.com/raitacm.sigai/" 
                     target="_blank" 
                     rel="noopener noreferrer"
+                    aria-label="Instagram"
                     className="flex-1 p-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-xl transition-all duration-300 flex items-center justify-center group"
                   >
                     <svg className="h-6 w-6 text-white/60 group-hover:text-pink-400 transition-colors" fill="currentColor" viewBox="0 0 24 24">
@@ -229,6 +231,7 @@ export default function ContactPage() {
                     href="https://github.com/RAIT-ACM-SIGAI-STUDENT-CHAPTER" 
                     target="_blank" 
                     rel="noopener noreferrer"
+                    aria-label="GitHub"
                     className="flex-1 p-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-xl transition-all duration-300 flex items-center justify-center group"
                   >
                     <svg className="h-6 w-6 text-white/60 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
@@ -244,7 +247,7 @@ export default function ContactPage() {
               {submitStatus === 'success' ? (
                 <div className="relative">
                   <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 to-emerald-500 rounded-3xl opacity-75 blur" />
-                  <div className="relative bg-black border border-green-500/20 rounded-3xl p-12 text-center">
+                  <div className="relative bg-black border border-green-500/20 rounded-3xl p-8 sm:p-12 text-center">
                     <div className="inline-flex items-center justify-center w-20 h-20 bg-green-500/10 rounded-full mb-6 border border-green-500/20">
                       <CheckCircle className="h-10 w-10 text-green-400" />
                     </div>
@@ -265,7 +268,7 @@ export default function ContactPage() {
               ) : (
                 <div className="relative group">
                   <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-3xl opacity-0 group-hover:opacity-75 blur transition-all duration-500" />
-                  <div className="relative bg-black border border-white/10 rounded-3xl p-8">
+                  <div className="relative bg-black border border-white/10 rounded-3xl p-5 sm:p-8">
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div className="grid md:grid-cols-2 gap-6">
                         <div>
@@ -336,10 +339,10 @@ export default function ContactPage() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="group relative w-full px-8 py-4 rounded-xl font-semibold overflow-hidden transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="group/btn relative w-full px-8 py-4 rounded-xl font-semibold overflow-hidden transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 transition-all duration-300 group-hover:scale-105" />
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 transition-all duration-300 group-hover/btn:scale-105" />
+                        <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300" />
                         <span className="relative flex items-center justify-center gap-2 text-white">
                           {isSubmitting ? (
                             <>
@@ -349,7 +352,7 @@ export default function ContactPage() {
                           ) : (
                             <>
                               Send Message
-                              <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                              <Send className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
                             </>
                           )}
                         </span>
@@ -365,7 +368,7 @@ export default function ContactPage() {
 
       {/* Office Hours with Grid Background */}
       <section className="relative py-20 px-4 sm:px-6 lg:px-8">
-        <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:50px_50px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px]" />
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="mb-12 text-center">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/50 select-none">
@@ -417,12 +420,11 @@ export default function ContactPage() {
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.4399542017673!2d73.02312567520453!3d19.04438468215365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c3db00160053%3A0x95e9ca007676b993!2sRamrao%20Adik%20Institute%20of%20Technology!5e0!3m2!1sen!2sin!4v1759851389836!5m2!1sen!2sin"
                 width="100%"
-                height="500"
                 style={{ border: 0, borderRadius: '1.5rem' }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="rounded-2xl"
+                className="rounded-2xl block h-[360px] md:h-[500px]"
                 title="RAIT Location Map"
               ></iframe>
             </div>

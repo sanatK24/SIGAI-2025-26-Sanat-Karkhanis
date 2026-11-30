@@ -13,7 +13,7 @@ const event: Event = {
   "category": "Bootcamp",
   "registration_fee_member": 0,
   "updated_at": "2025-10-01 21:02:34.95979+00",
-  "registration_link": "https://rait-sigai.acm.org/neural-nexus/",
+  "registration_link": "/neural-nexus/",
   "start_date": "2025-02-24",
   "duration_days": 7,
   "registration_fee_non_member": 50,

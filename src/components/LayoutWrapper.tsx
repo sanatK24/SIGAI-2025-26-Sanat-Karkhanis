@@ -6,25 +6,27 @@ import Header from './header';
 import MobileFooter from './mobile-footer';
 import FooterSection from './sections/footer-section';
 import ScrollToTop from './ScrollToTop';
+import { normalizePath } from './nav-config';
 
 type LayoutWrapperProps = {
   children: ReactNode;
 };
 
 const LayoutWrapper = ({ children }: LayoutWrapperProps) => {
-  const pathname = usePathname();
-  const isHomePage = pathname === "/";
-  
+  const pathname = normalizePath(usePathname() || '/');
+
   // Show header but hide footer on latest-issue page
-  const isLatestIssuePage = pathname === "/latest-issue" || pathname === "/latest-issue/";
+  const isLatestIssuePage = pathname === "/latest-issue";
   const hideFooter = isLatestIssuePage;
 
   return (
-    <div className={`min-h-screen flex flex-col ${isHomePage ? 'relative' : 'relative'}`}>
+    // Bottom padding keeps the last content (the footer) clear of the fixed mobile nav
+    <div className={`min-h-screen flex flex-col relative ${hideFooter ? '' : 'pb-16 md:pb-0'}`}>
       <Header />
-      <main className={`flex-1 ${isLatestIssuePage ? 'p-0' : 'pb-16 md:pb-0'}`}>
+      {/* Pages render their own <main>, so this wrapper is a plain div */}
+      <div className="flex-1">
         {children}
-      </main>
+      </div>
       {/* Always show FooterSection except on /latest-issue */}
       {!hideFooter && <>
         <MobileFooter />

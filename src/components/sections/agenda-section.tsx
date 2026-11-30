@@ -29,8 +29,6 @@ interface EventCardProps {
 }
 
 const EventCard: React.FC<EventCardProps> = ({ event }) => {
-  // Debug log for image properties
-  console.log('EventCard image debug:', event.title, event.agenda_image, event.image, event.event_template_image, event.event_homepage_image);
 
   return (
   <div className="relative flex flex-col h-full bg-card/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-border/50 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300">
@@ -165,11 +163,9 @@ const HorizontalEventCarousel: React.FC<HorizontalEventCarouselProps> = ({ event
         }}
       >
         {/* Left padding for first card centering */}
-        <div className="flex-shrink-0 w-[calc(50%-200px)] md:w-[calc(50%-300px)]" />
+        <div className="flex-shrink-0 w-[calc(50%-140px)] md:w-[calc(50%-200px)]" />
         
         {events.map((event, index) => {
-          // Debug log for image properties in carousel
-          console.log('Carousel image debug:', event.title, event.agenda_image, event.image, event.event_template_image, event.event_homepage_image);
           const isActive = index === activeIndex;
           return (
             <div 
@@ -213,9 +209,9 @@ const HorizontalEventCarousel: React.FC<HorizontalEventCarouselProps> = ({ event
                       {event.description}
                     </p>
                     <div className="mt-auto pt-3 border-t border-border/20">
-                      <button className="w-full py-2 text-sm font-medium text-primary hover:bg-primary/10 rounded-md transition-colors">
+                      <span className="block w-full py-2 text-center text-sm font-medium text-primary hover:bg-primary/10 rounded-md transition-colors">
                         Learn More →
-                      </button>
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -225,7 +221,7 @@ const HorizontalEventCarousel: React.FC<HorizontalEventCarouselProps> = ({ event
         })}
         
         {/* Right padding for last card centering */}
-        <div className="flex-shrink-0 w-[calc(50%-200px)] md:w-[calc(50%-300px)]" />
+        <div className="flex-shrink-0 w-[calc(50%-140px)] md:w-[calc(50%-200px)]" />
       </div>
 
       {/* Navigation Dots */}

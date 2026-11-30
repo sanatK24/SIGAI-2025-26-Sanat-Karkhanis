@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Facebook, Instagram, Linkedin, X } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -62,13 +61,13 @@ const Footer = () => {
           <div className="md:pl-8">
             <h3 className="text-white font-semibold text-lg mb-6">Quick Links</h3>
             <ul className="space-y-3">
-              <li><a href="/about" className="text-text-secondary hover:text-white transition-colors text-sm">About</a></li>
-              <li><a href="/events" className="text-text-secondary hover:text-white transition-colors text-sm">Events</a></li>
-              <li><a href="/gallery" className="text-text-secondary hover:text-white transition-colors text-sm">Gallery</a></li>
-              <li><a href="/latest-issue" className="text-text-secondary hover:text-white transition-colors text-sm">Synara Magzinee</a></li>
-              <li><a href="/relai-lectures" className="text-text-secondary hover:text-white transition-colors text-sm">RELAI Lectures</a></li>
-              <li><a href="/team" className="text-text-secondary hover:text-white transition-colors text-sm">Team</a></li>
-              <li><a href="/contact" className="text-text-secondary hover:text-white transition-colors text-sm">Contact</a></li>
+              <li><Link href="/about" className="text-text-secondary hover:text-white transition-colors text-sm">About</Link></li>
+              <li><Link href="/events" className="text-text-secondary hover:text-white transition-colors text-sm">Events</Link></li>
+              <li><Link href="/gallery" className="text-text-secondary hover:text-white transition-colors text-sm">Gallery</Link></li>
+              <li><Link href="/latest-issue" className="text-text-secondary hover:text-white transition-colors text-sm">Synara Magazine</Link></li>
+              <li><Link href="/relai-lectures" className="text-text-secondary hover:text-white transition-colors text-sm">RELAI Lectures</Link></li>
+              <li><Link href="/team" className="text-text-secondary hover:text-white transition-colors text-sm">Team</Link></li>
+              <li><Link href="/contact" className="text-text-secondary hover:text-white transition-colors text-sm">Contact</Link></li>
             </ul>
           </div>
 
@@ -150,13 +149,10 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
           <div className="flex flex-col sm:flex-row items-center gap-y-2 gap-x-6 text-sm text-text-secondary">
             <p>All Rights Reserved @RAIT ACM SIGAI Student Chapter</p>
-            <a href="https://framer.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-              {/* Terms and Conditions */}
-            </a>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-y-2 gap-x-6 text-sm text-text-secondary">
-            <a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="/terms" className="hover:text-white transition-colors">Terms of Service</a>
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

@@ -95,7 +95,7 @@ const TargetAudienceSection = () => {
   return (
     <section className="relative bg-black text-white py-24 overflow-hidden">
       {/* Animated Grid Background */}
-      <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:50px_50px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px]" />
       
       {/* Spotlight Effects */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] animate-pulse" />
@@ -171,9 +171,7 @@ const TargetAudienceSection = () => {
                       <span className={`bg-clip-text text-transparent bg-gradient-to-r ${domain.gradient}`}>
                         Learn More
                       </span>
-                      <ArrowUpRight className={`w-4 h-4 bg-clip-text text-transparent bg-gradient-to-r ${domain.gradient}`} style={{ 
-                        filter: 'invert(1)'
-                      }} />
+                      <ArrowUpRight className="w-4 h-4 text-white/70" />
                     </div>
                   </div>
                   

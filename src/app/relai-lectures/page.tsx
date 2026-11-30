@@ -52,7 +52,7 @@ export default function RelaiLecturePage() {
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground py-12 px-4">
+    <main className="min-h-screen bg-background text-foreground pt-16 md:pt-24 pb-12 px-4">
       <div className="max-w-3xl mx-auto">
         {/* Creative Announcement/Spam */}
         <div className="mb-10 rounded-3xl border border-primary/30 bg-primary/10 p-6 shadow-xl flex flex-col items-center text-center">
@@ -70,7 +70,7 @@ export default function RelaiLecturePage() {
         <h2 className="text-3xl sm:text-4xl font-bold mb-8 text-center font-sans text-foreground">Upcoming RELAI Lectures</h2>
         <div className="grid gap-8 md:grid-cols-2 mb-12">
           {upcoming.length === 0 && (
-            <div className="col-span-2 text-center text-lg opacity-70">No upcoming RELAI lectures.</div>
+            <div className="md:col-span-2 text-center text-lg opacity-70">No upcoming RELAI lectures.</div>
           )}
           {upcoming.map(event => (
             <div key={event.id} className="rounded-xl bg-card/50 border border-border/20 shadow-lg overflow-hidden flex flex-col">
@@ -92,7 +92,7 @@ export default function RelaiLecturePage() {
         <h2 className="text-3xl sm:text-4xl font-bold mb-8 text-center font-sans text-foreground">Past RELAI Lectures</h2>
         <div className="grid gap-8 md:grid-cols-2">
           {past.length === 0 && (
-            <div className="col-span-2 text-center text-lg opacity-70">No past RELAI lectures.</div>
+            <div className="md:col-span-2 text-center text-lg opacity-70">No past RELAI lectures.</div>
           )}
           {past.map(event => {
             const video = getVideoForEvent(event);

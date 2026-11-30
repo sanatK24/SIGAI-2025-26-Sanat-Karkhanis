@@ -14,7 +14,7 @@ export default function AboutPage() {
       </div>
 
       {/* Hero Section */}
-      <section className="relative z-10 pt-32 pb-12 px-4 sm:px-6 lg:px-8">
+      <section className="relative z-10 pt-16 md:pt-24 pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-12">
             <div className="h-px flex-grow bg-white/10"></div>
@@ -25,14 +25,14 @@ export default function AboutPage() {
           </div>
 
           <div className="text-center mb-20 max-w-5xl mx-auto">
-            <h1 className="text-6xl md:text-8xl font-bold mb-8 tracking-tight">
+            <h1 className="text-5xl sm:text-6xl md:text-8xl font-bold mb-8 tracking-tight">
               Empowering The Next Generation{' '}
               <span className="italic font-light">Of AI Innovators</span>
             </h1>
           </div>
 
           {/* Main Image Banner with Text Overlay */}
-          <div className="relative w-full h-[500px] md:h-[600px] rounded-3xl overflow-hidden mb-24">
+          <div className="relative w-full h-[420px] sm:h-[500px] md:h-[600px] rounded-3xl overflow-hidden mb-16 md:mb-24">
             <Image
               src="https://res.cloudinary.com/dkqlmsxtg/image/upload/v1768928997/event_landscape_7.JPG_o1g3ls.webp"
               alt="RAIT ACM SIGAI Student Chapter"
@@ -41,7 +41,7 @@ export default function AboutPage() {
               priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-12 md:p-16">
+            <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-12 md:p-16">
               <div className="max-w-2xl">
                 <p className="text-xl md:text-2xl text-white/90 leading-relaxed font-light">
                   Building a vibrant community of AI enthusiasts, researchers, and practitioners through knowledge sharing, hands-on experience, and collaborative innovation.
@@ -245,7 +245,7 @@ export default function AboutPage() {
       {/* Stats Section with Animated Countdown */}
       <section className="relative z-10 py-20 px-4 sm:px-6 lg:px-8 border-y border-white/10">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-12 md:gap-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12 md:gap-16">
             <StatCounter end={500} label="Active Members" color="from-blue-400 to-cyan-400" />
             <StatCounter end={50} label="Events Hosted" color="from-purple-400 to-pink-400" />
             <StatCounter end={20} label="Workshops" color="from-green-400 to-teal-400" />
@@ -255,9 +255,9 @@ export default function AboutPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="relative z-10 py-32 px-4 sm:px-6 lg:px-8">
+      <section className="relative z-10 py-20 md:py-32 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto text-center">
-          <h2 className="text-5xl md:text-7xl font-bold mb-8 tracking-tight">
+          <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-8 tracking-tight">
             Join Our Community
           </h2>
           <p className="text-xl md:text-2xl text-gray-400 mb-12 font-light max-w-3xl mx-auto">
@@ -325,7 +325,7 @@ function StatCounter({ end, label, color }: { end: number; label: string; color:
 
   return (
     <div ref={counterRef} className="text-center">
-      <div className={`text-6xl md:text-7xl font-bold mb-3 bg-gradient-to-r ${color} bg-clip-text text-transparent`}>
+      <div className={`text-5xl sm:text-6xl md:text-7xl font-bold mb-3 bg-gradient-to-r ${color} bg-clip-text text-transparent`}>
         {count}+
       </div>
       <div className="text-gray-500 text-sm uppercase tracking-wider">{label}</div>

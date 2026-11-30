@@ -55,13 +55,26 @@ export default function GalleryPage() {
   const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
   const filteredItems = galleryItems;
 
+  useEffect(() => {
+    if (!selectedImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedImage(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selectedImage]);
+
   return (
     <div className="min-h-screen bg-black">
       <style jsx global>{`
         .bento-grid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          grid-auto-rows: 24vw;
+          grid-template-columns: repeat(2, 1fr);
+          grid-auto-rows: 46vw;
           grid-auto-flow: dense;
           gap: 16px;
           padding: 16px;
@@ -85,14 +98,18 @@ export default function GalleryPage() {
         .span-col-3 {
           grid-column: span 3;
         }
+        @media (min-width: 768px) {
+          .bento-grid {
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 24vw;
+          }
+        }
+        /* Hover zoom comes from the image's own scale classes; a second
+           transform rule here used to stack with it and cut its transition */
         .grid-item img, .grid-item .object-cover {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          transition: transform 0.3s ease;
-        }
-        .grid-item:hover img, .grid-item:hover .object-cover {
-          transform: scale(1.05);
         }
         .text-item {
           background: #111;
@@ -100,18 +117,18 @@ export default function GalleryPage() {
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 24px;
+          padding: 16px;
         }
         .text-item h3 {
           color: #007aff;
-          font-size: 1.5rem;
+          font-size: clamp(1rem, 2.4vw, 1.5rem);
           text-align: center;
           line-height: 1.3;
           font-weight: 600;
         }
       `}</style>
       {/* Hero Section */}
-      <section className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-16 md:pt-24 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-2 mb-6">
             <span className="h-px w-6 bg-zinc-500" />
@@ -159,6 +176,15 @@ export default function GalleryPage() {
                 key={`img-${item.id}`}
                 className={`group grid-item ${getGridClass(item.w, item.h)}`}
                 onClick={() => setSelectedImage(item)}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open ${item.alt}`}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedImage(item);
+                  }
+                }}
               >
                 <Image
                   src={item.src}

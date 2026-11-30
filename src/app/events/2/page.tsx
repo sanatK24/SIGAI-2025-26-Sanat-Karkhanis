@@ -10,7 +10,7 @@ const event: Event = {
   "description": "The KAINOS AI Hackathon 2024 was a 24-hour online competition focused on healthcare, finance, smart cities, and environmental sustainability. Over 1,300 registrations led to 150 finalists competing on September 26, 2024.",
   "registration_fee_member": 0,
   "start_date": "2024-09-26",
-  "website_link": "https://rait-sigai.acm.org/kainos/",
+  "website_link": "/kainos/",
   "idx": 2,
   "id": "d217d00f-ba1b-4802-b0b3-e2b54aaaaaeb",
   "time": "24 hours",

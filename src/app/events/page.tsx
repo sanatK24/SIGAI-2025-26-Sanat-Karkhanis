@@ -194,6 +194,13 @@ export default function EventsPage() {
     return grouped;
   };
 
+  const tabClass = (tab: TabType) =>
+    `px-6 py-3 rounded-xl font-medium transition-all duration-300 ${
+      activeTab === tab
+        ? 'bg-white text-black shadow-lg shadow-white/20'
+        : 'bg-white/5 text-white/80 hover:bg-white/10 border border-white/10'
+    }`;
+
   const isChronological = activeTab === 'upcoming' || activeTab === 'ongoing';
   const eventsByYear = groupEventsByYear(displayEvents, isChronological);
   const sortedYears = Object.keys(eventsByYear)
@@ -201,16 +208,16 @@ export default function EventsPage() {
     .sort((a, b) => isChronological ? a - b : b - a); // Sort years based on view
 
   return (
-    <div className="min-h-screen bg-black text-white p-6 relative overflow-hidden">
+    <div className="min-h-screen bg-black text-white px-4 py-6 sm:p-6 relative overflow-hidden">
       {/* Animated Grid Background */}
-      <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:50px_50px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
       
       {/* Subtle Spotlight Effect */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
       
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Hero Section */}
-        <div className="mb-12 pt-8">
+        <div className="mb-12 pt-10 md:pt-[72px]">
           <div className="mb-6">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs font-medium text-white/80 select-none">
               Events & Workshops
@@ -225,56 +232,41 @@ export default function EventsPage() {
         </div>
         
         {/* Toggle Buttons */}
-        <div className="flex flex-wrap gap-4 mb-12">
+        <div className="flex flex-wrap gap-3 sm:gap-4 mb-12">
           <button
             onClick={() => setActiveTab('all')}
-            className={`px-6 py-3 rounded-xl font-medium transition-all duration-300 ${
-              activeTab === 'all'
-                ? 'bg-white text-black shadow-lg shadow-white/20'
-                : 'bg-white/5 text-white/80 hover:bg-white/10 border border-white/10'
-            }`}
+            aria-pressed={activeTab === 'all'}
+            className={tabClass('all')}
           >
             All Events
           </button>
           <button
             onClick={() => setActiveTab('upcoming')}
-            className={`px-6 py-3 rounded-xl font-medium transition-all duration-300 ${
-              activeTab === 'upcoming'
-                ? 'bg-white text-black shadow-lg shadow-white/20'
-                : 'bg-white/5 text-white/80 hover:bg-white/10 border border-white/10'
-            }`}
+            aria-pressed={activeTab === 'upcoming'}
+            className={tabClass('upcoming')}
           >
             Upcoming Events
           </button>
           {events.ongoing.length > 0 && (
             <button
               onClick={() => setActiveTab('ongoing')}
-              className={`px-6 py-3 rounded-xl font-medium transition-all duration-300 ${
-                activeTab === 'ongoing'
-                  ? 'bg-white text-black shadow-lg shadow-white/20'
-                  : 'bg-white/5 text-white/80 hover:bg-white/10 border border-white/10'
-              }`}
+              aria-pressed={activeTab === 'ongoing'}
+              className={tabClass('ongoing')}
             >
               Ongoing Events
             </button>
           )}
           <button
             onClick={() => setActiveTab('past')}
-            className={`px-6 py-3 rounded-xl font-medium transition-all duration-300 ${
-              activeTab === 'past'
-                ? 'bg-white text-black shadow-lg shadow-white/20'
-                : 'bg-white/5 text-white/80 hover:bg-white/10 border border-white/10'
-            }`}
+            aria-pressed={activeTab === 'past'}
+            className={tabClass('past')}
           >
             Past Events
           </button>
           <button
             onClick={() => setActiveTab('flagship')}
-            className={`px-6 py-3 rounded-xl font-medium transition-all duration-300 ${
-              activeTab === 'flagship'
-                ? 'bg-white text-black shadow-lg shadow-white/20'
-                : 'bg-white/5 text-white/80 hover:bg-white/10 border border-white/10'
-            }`}
+            aria-pressed={activeTab === 'flagship'}
+            className={tabClass('flagship')}
           >
             Flagship Events
           </button>

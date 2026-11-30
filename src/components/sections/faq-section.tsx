@@ -51,8 +51,11 @@ const FAQ = () => {
             {faqs.map((faq, index) => (
               <div key={index} className="bg-card border border-border rounded-2xl overflow-hidden">
                 <button
-                  className="flex w-full items-center justify-between p-6 text-left text-lg font-medium"
+                  type="button"
+                  className="flex w-full items-center justify-between p-5 sm:p-6 text-left text-base sm:text-lg font-medium hover:bg-white/[0.03] transition-colors"
                   onClick={() => toggleFAQ(index)}
+                  aria-expanded={openIndex === index}
+                  aria-controls={`faq-answer-${index}`}
                 >
                   <span className="flex-1 pr-4">{faq.question}</span>
                   <div className="bg-white/10 rounded-full h-9 w-9 flex-shrink-0 flex items-center justify-center">
@@ -63,11 +66,19 @@ const FAQ = () => {
                     )}
                   </div>
                 </button>
-                {openIndex === index && (
-                  <div className="px-6 pb-6 text-zinc-300 text-base">
-                    {faq.answer}
+                {/* Always rendered so the height can animate open/closed */}
+                <div
+                  id={`faq-answer-${index}`}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    openIndex === index ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-zinc-300 text-base">
+                      {faq.answer}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             ))}
           </div>

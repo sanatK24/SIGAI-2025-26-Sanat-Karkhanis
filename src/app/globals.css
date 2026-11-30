@@ -77,6 +77,15 @@ body {
   animation: marquee 14s linear infinite reverse;
 }
 
+/* Slow rotation for the circular "SCROLL UP" label */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
 /* Specific speed for the first row (longest text) */
 .animate-marquee:nth-child(1) {
   animation-duration: 10s;
@@ -338,11 +347,6 @@ body {
     padding-left: 1.5rem; /* 24px */
     padding-right: 1.5rem; /* 24px */
   }
-
-  /* Utility: marquee animation */
-.animate-marquee {
-  animation: marquee 20s linear infinite;
-}
 
 /* Glassmorphism Text Effect */
 .glass-text {
